@@ -6,7 +6,7 @@ from repository import StudiumRepository
 from service import DashboardService
 from datetime import date
 
-
+# Klasse DashboardController
 class DashboardController:
     def __init__(self, repository: StudiumRepository, service: DashboardService):
         self.repository = repository
@@ -28,27 +28,33 @@ class DashboardController:
         }
 
     def modul_hinzufuegen(self, modul):
+        """Speichert ein neues Modul in der Datenbank."""
         self.repository.speichere_modul(modul)
 
     def modul_aktualisieren(self, modul):
+        """Aktualisiert ein bestehendes Modul in der Datenbank."""
         self.repository.update_modul(modul)
 
     def modul_loeschen(self, modul):
+        """Löscht ein Modul aus der Datenbank."""
         self.repository.delete_modul(modul)
 
     def berechne_tage_seit_start(self, modul):
+        """Berechnet die Anzahl der Tage seit Start eines Moduls."""
         return self.service.berechne_tage_seit_start(modul)
 
     def lade_zeitplan(self):
+        """Lädt Module und berechnet den Zeitplan-Fortschritt."""
         module = self.repository.lade_module()
-        startdatum = date(2025, 10, 1)  # hier dein Studienstart
+        startdatum = date(2025, 10, 1)
         return self.service.berechne_zeitplan(module, startdatum)
 
     def berechne_zeitplan(self, module):
+        """Berechnet IST- und SOLL-Fortschritt basierend auf Monaten seit Studienstart."""
         gesamt_module = len(module)
         abgeschlossen = len([m for m in module if m.status.value == "abgeschlossen"])
 
-        startdatum = date(2024, 1, 1)  # 👉 dein Studienstart
+        startdatum = date(2024, 1, 1)
         heute = date.today()
 
         monate = (heute.year - startdatum.year) * 12 + (heute.month - startdatum.month)

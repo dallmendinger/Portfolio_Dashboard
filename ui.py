@@ -10,7 +10,7 @@ from models import Modul, ModulStatus, ModulFortschritt
 
 
 class DashboardUI:
-
+    """Stellt die grafische Benutzeroberfläche des Dashboard-Prototyps bereit."""
     # TZ-I-Semesterzuordnung ohne Wahlpflichtfächer und Bachelorarbeit
     SEMESTER_MAPPING = {
         # Semester 1
@@ -34,7 +34,6 @@ class DashboardUI:
         "Projekt: Social Engineering": 4,
         # Semester 5
         "DevSecOps und gängige Software-Schwachstellen": 5,
-        "evSecOps und gängige Software-Schwachstellen": 5,  # Tippfehler in DB
         "Kryptografische Verfahren": 5,
         "Host- und Softwareforensik": 5,
         "Seminar: Aktuelle Themen in Computer Science": 5,
@@ -42,15 +41,13 @@ class DashboardUI:
         # Semester 6
         "Threat Modeling": 6,
         "Standards der Informationssicherheit": 6,
-        "Projekt: Threat Modeling": 6,
-        "rojekt: Threat Modeling": 6,  # Tippfehler in DB
         # Semester 7
         "Projekt: Allgemeine Programmierung mit C/C++": 7,
     }
 
     def __init__(self, controller):
+        """Initialisiert die Benutzeroberfläche und erstellt alle UI-Bereiche."""
         self.controller = controller
-
         self.root = tk.Tk()
         self.root.title("Dashboard")
         self.root.geometry("1200x900")
@@ -71,6 +68,7 @@ class DashboardUI:
 
     # UI-Aufbau
     def _erstelle_kacheln(self):
+        """Erstellt die Kennzahlen-Kacheln für Dashboard, Leistungsübersicht und Zeitplan."""
         daten = self.controller.lade_dashboard_daten()
         self.module_liste = daten["module"]
         abgeschlossen, soll_48, soll_42 = self.controller.lade_zeitplan()
@@ -97,7 +95,7 @@ class DashboardUI:
             ("Abgeschlossene Module", str(daten["abgeschlossene"]), self.big_font),
             ("Erreichte ECTS",        str(daten["ects"]),           self.big_font),
             ("Durchschnittsnote",     durchschnitt_text,            self.big_font),
-            ("Zeitplan",              zeitplan_text,                self.small_font),
+            ("Zeitplan",              zeitplan_text,                self.big_font),
         ]
 
         for col, (titel, wert, f) in enumerate(kacheln):
@@ -106,6 +104,7 @@ class DashboardUI:
             tk.Label(frame, text=wert, width=12, height=3, font=f, justify="center").pack()
 
     def _erstelle_modulliste(self):
+        """Erstellt die semesterweise gruppierte Modulliste mit Auswahlfunktion."""
         listen_frame = tk.LabelFrame(self.root, text="Module", padx=10, pady=10)
         listen_frame.pack(fill="both", expand=True, padx=20, pady=20)
 
@@ -131,6 +130,7 @@ class DashboardUI:
                 self.listbox_mapping.append(modul)
 
     def _erstelle_tracker(self):
+        """Erstellt den Bereich zur Anzeige des Fortschritts eines ausgewählten Moduls."""
         tracker_frame = tk.LabelFrame(self.root, text="Modul-Tracker", padx=10, pady=10)
         tracker_frame.pack(fill="x", padx=20, pady=10)
 
@@ -143,6 +143,7 @@ class DashboardUI:
         self.tracker_label.pack(fill="x")
 
     def _erstelle_eingabe(self):
+        """Erstellt den Eingabebereich zum Hinzufügen neuer Module."""
         eingabe_frame = tk.LabelFrame(self.root, text="Neues Modul hinzufügen", padx=10, pady=10)
         eingabe_frame.pack(fill="x", padx=20, pady=10)
 
@@ -161,6 +162,7 @@ class DashboardUI:
         ).grid(row=2, column=0, columnspan=2, pady=10)
 
     def _erstelle_bearbeiten(self):
+        """Erstellt den Bereich zum Bearbeiten oder Löschen eines ausgewählten Moduls."""
         bearbeiten_frame = tk.LabelFrame(
             self.root, text="Ausgewähltes Modul bearbeiten", padx=10, pady=10
         )
@@ -194,13 +196,13 @@ class DashboardUI:
 
 
     # Hilfsmethoden
-
-
     def _aktualisiere_ui(self):
+        """Aktualisiert die Benutzeroberfläche durch erneutes Erstellen des Fensters."""
         self.root.destroy()
         DashboardUI(self.controller).run()
 
     def get_ausgewaehltes_modul(self) -> Modul | None:
+        """Gibt das aktuell in der Listbox ausgewählte Modul zurück."""
         index = self.listbox.curselection()
         if not index:
             return None
@@ -210,6 +212,7 @@ class DashboardUI:
     # Aktionen
 
     def modul_hinzufuegen(self):
+        """Liest die Eingabe aus und fügt ein neues Modul hinzu."""
         name = self.name_entry.get().strip()
         ects_text = self.ects_entry.get().strip()
 
@@ -227,6 +230,7 @@ class DashboardUI:
         self._aktualisiere_ui()
 
     def modul_bearbeiten(self):
+        """Aktualisiert Status, Note und Startdatum des ausgewählten Moduls."""
         modul = self.get_ausgewaehltes_modul()
         if modul is None:
             print("Kein gültiges Modul ausgewählt")
@@ -261,6 +265,7 @@ class DashboardUI:
         self._aktualisiere_ui()
 
     def modul_loeschen(self):
+        """Löscht das aktuell ausgewählte Modul."""
         modul = self.get_ausgewaehltes_modul()
         if modul is None:
             print("Kein gültiges Modul ausgewählt")
@@ -270,6 +275,7 @@ class DashboardUI:
         self._aktualisiere_ui()
 
     def zeige_modul_tracker(self, _event=None):
+        """Zeigt Startdatum und vergangene Tage des ausgewählten Moduls im Tracker an."""
         modul = self.get_ausgewaehltes_modul()
         if modul is None:
             self.tracker_label.config(text="Kein Modul ausgewählt")
@@ -291,4 +297,5 @@ class DashboardUI:
         ))
 
     def run(self):
+        """Startet die grafische Benutzeroberfläche."""
         self.root.mainloop()

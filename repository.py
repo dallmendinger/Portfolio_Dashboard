@@ -5,13 +5,15 @@
 import sqlite3
 from models import Modul, ModulStatus, ModulFortschritt
 
-
+#Klasse Repository
 class StudiumRepository:
     def __init__(self, db_name: str = "studium.db"):
+        """Initialisiert das Repository und erstellt bei Bedarf die Datenbanktabellen."""
         self.db_name = db_name
         self.create_tables()
 
     def create_tables(self):
+        """Erstellt die benötigte Modultabelle in der SQLite-Datenbank."""
         conn = sqlite3.connect(self.db_name)
         cursor = conn.cursor()
 
@@ -33,7 +35,9 @@ class StudiumRepository:
         conn.commit()
         conn.close()
 
+    #Speichert manuell angelegte Module in die SQLite-Datenbank
     def speichere_modul(self, modul: Modul):
+        """Speichert ein neues Modul mit optionaler Note und Startdatum in der Datenbank."""
         conn = sqlite3.connect(self.db_name)
         cursor = conn.cursor()
 
@@ -52,7 +56,7 @@ class StudiumRepository:
 
         conn.commit()
         conn.close()
-
+    #Lädt die Module aus der SQLite-Datenbank
     def lade_module(self) -> list[Modul]:
         """Lädt alle Module aus der SQLite-Datenbank und gibt sie als Objektliste zurück."""
         conn = sqlite3.connect(self.db_name)
@@ -82,7 +86,7 @@ class StudiumRepository:
                 )
             )
         return module
-
+    # Update des Moduls
     def update_modul(self, modul: Modul):
         """Aktualisiert Status, Note und Startdatum eines bestehenden Moduls."""
         conn = sqlite3.connect(self.db_name)
@@ -102,8 +106,9 @@ class StudiumRepository:
 
         conn.commit()
         conn.close()
-
+    # Modul löschen
     def delete_modul(self, modul: Modul):
+        """Löscht ein Modul anhand seines Namens aus der Datenbank."""
         conn = sqlite3.connect(self.db_name)
         cursor = conn.cursor()
 

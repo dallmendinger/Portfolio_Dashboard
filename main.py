@@ -9,6 +9,7 @@ from ui import DashboardUI
 
 
 def main():
+    """Startet das Dashboard, initialisiert Controller, Service und Repository und öffnet die Benutzeroberfläche."""
     repository = StudiumRepository()
     service = DashboardService()
     controller = DashboardController(repository, service)
