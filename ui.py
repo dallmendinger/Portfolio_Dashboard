@@ -50,7 +50,7 @@ class DashboardUI:
         self.controller = controller
         self.root = tk.Tk()
         self.root.title("Dashboard")
-        self.root.geometry("1200x900")
+        self.root.geometry("1200x1000")
         self.root.minsize(1000, 850)
         self.big_font = font.Font(size=24, weight="bold")
         self.small_font = font.Font(size=18)
